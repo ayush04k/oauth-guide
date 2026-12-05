@@ -1,0 +1,316 @@
+{
+  "app": "GitHub",
+  "website": "https://github.com",
+  "provider": "GitHub",
+  "generatedAt": "2026-12-05",
+  "testedStatus": "docs_only",
+  "verdict": {
+    "difficulty": "easy",
+    "reason": "You register the app yourself and the creation docs describe no review step. The main hurdle is organization owner approval for organization data."
+  },
+  "setupTime": {
+    "text": "Unknown. The official pages checked give no setup time.",
+    "confidence": "high",
+    "basis": "official_docs",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "date": null
+      }
+    ]
+  },
+  "approvalWait": {
+    "text": "No review step is described for registering an OAuth app. Wait for an organization owner to approve it: unknown.",
+    "confidence": "medium",
+    "basis": "official_docs",
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "date": null
+      },
+      {
+        "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+        "date": null
+      }
+    ]
+  },
+  "oauthDocs": {
+    "available": true,
+    "links": [
+      {
+        "title": "Creating an OAuth app",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+        "lastModified": null
+      },
+      {
+        "title": "Authorizing OAuth apps",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+        "lastModified": null
+      },
+      {
+        "title": "Scopes for OAuth apps",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+        "lastModified": null
+      },
+      {
+        "title": "Differences between GitHub Apps and OAuth apps",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+        "lastModified": null
+      }
+    ],
+    "status": "live"
+  },
+  "accessWithoutVerification": [
+    {
+      "text": "You can register an OAuth app from your developer settings; the page describes no review before use.",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "With no scope, a token has read-only access to public information.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "The repo scope grants full access to public and private repositories; users may grant fewer scopes than you request.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "accessRequiringVerification": [
+    {
+      "text": "In organizations with OAuth app access restrictions (on by default for new organizations), an owner must approve the app before it can access organization resources.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Publishing a paid GitHub Marketplace plan requires an organization-owned app and a verified publisher; OAuth apps should also have at least 200 users.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Registration requires an application name, homepage URL and authorization callback URL. Description is optional.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "A user or organization can own up to 100 OAuth apps; an app can have up to 10 callback URLs.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Users must have a verified email address before they can authorize an OAuth app.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "text": "GitHub says GitHub Apps are generally preferred over OAuth apps (fine-grained permissions, repository control, short-lived tokens). Decide this before building.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Put only public information in the app registration; avoid internal URLs.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "text": "Unknown. The registration pages checked mention no fee, but we found no explicit statement that it is free.",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Choose GitHub App or OAuth app",
+      "detail": "Compare the two. Continue here only if an OAuth app fits.",
+      "who": "you",
+      "ifBlocked": "If you need per-repository permissions, use a GitHub App; this guide does not cover its setup.",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+      ]
+    },
+    {
+      "title": "Register the app",
+      "detail": "Profile picture > Settings > Developer settings > OAuth apps > New OAuth App (or Register a new application). Enter name, homepage URL and callback URL, then Register application.",
+      "who": "you",
+      "ifBlocked": "At the 100-app limit, use another owner account or remove an unused app.",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+      ]
+    },
+    {
+      "title": "Get credentials and store them",
+      "detail": "Copy the client ID, create a client secret and keep it server side.",
+      "who": "you",
+      "ifBlocked": "Never commit the secret; if exposed, replace it.",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+      ]
+    },
+    {
+      "title": "Implement the web flow",
+      "detail": "Redirect to https://github.com/login/oauth/authorize, then exchange the code at /login/oauth/access_token. Use a random state value and PKCE with S256. Request minimal scopes.",
+      "who": "agent",
+      "ifBlocked": "For redirect_uri_mismatch, compare the redirect_uri with the registered callback URL.",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+        "https://docs.github.com/en/apps/oauth-apps/maintaining-oauth-apps/troubleshooting-authorization-request-errors"
+      ]
+    },
+    {
+      "title": "Handle expiring tokens",
+      "detail": "Where expiry is enabled, access tokens last 8 hours and refresh tokens expire after 6 months unused. Store the new pair after each refresh.",
+      "who": "agent",
+      "ifBlocked": "If a refresh fails, send the user through authorization again.",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+      ]
+    },
+    {
+      "title": "Request organization access",
+      "detail": "If users need organization data, have them request owner approval.",
+      "who": "you",
+      "ifBlocked": "Without approval the app can only reach the organization's public resources. Ask an organization owner.",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+        "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+      ]
+    }
+  ],
+  "commonIssues": [
+    {
+      "issue": "redirect_uri_mismatch",
+      "fixable": "yes",
+      "fix": "Send a redirect_uri matching a registered callback URL, or omit it to use the default.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/maintaining-oauth-apps/troubleshooting-authorization-request-errors"
+      ]
+    },
+    {
+      "issue": "Organization repositories are missing",
+      "fixable": "unclear",
+      "fix": "Ask an organization owner to approve the app. The owner decides.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+        "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+      ]
+    },
+    {
+      "issue": "application_suspended",
+      "fixable": "unclear",
+      "fix": "Contact GitHub Support.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/maintaining-oauth-apps/troubleshooting-authorization-request-errors"
+      ]
+    },
+    {
+      "issue": "device_flow_disabled",
+      "fixable": "yes",
+      "fix": "Enable Device Flow in the app settings.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+      ]
+    },
+    {
+      "issue": "Older tokens stop working after repeated sign-ins",
+      "fixable": "yes",
+      "fix": "Reuse stored tokens: the limit is 10 tokens per user/app/scope combination, and 10 created per hour.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+      ]
+    },
+    {
+      "issue": "Callback URL wildcard matching may be on for older apps",
+      "fixable": "yes",
+      "fix": "The docs say single-callback apps created before August 3, 2026 have wildcard matching enabled; disable it if not needed.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "Nothing here was tried by a human; this guide is from documentation only.",
+    "No setup time or organization approval time was found.",
+    "The GitHub pages used show no last-updated date.",
+    "No explicit official statement that registration is free was found.",
+    "GitHub Enterprise Server and managed-user accounts can behave differently and are not covered."
+  ]
+}

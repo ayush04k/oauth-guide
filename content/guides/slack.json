@@ -1,0 +1,346 @@
+{
+  "app": "Slack",
+  "website": "https://slack.com",
+  "provider": "Slack",
+  "generatedAt": "2026-12-05",
+  "testedStatus": "docs_only",
+  "verdict": {
+    "difficulty": "medium",
+    "reason": "Installing in your own workspace or by unlisted OAuth link needs no Marketplace review. Marketplace listing is much harder (installs, two review stages), and Slack says it is the only appropriate channel for commercial distribution."
+  },
+  "setupTime": {
+    "text": "Unknown. The official pages checked give no setup time.",
+    "confidence": "high",
+    "basis": "official_docs",
+    "sources": [
+      {
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+        "date": null
+      }
+    ]
+  },
+  "approvalWait": {
+    "text": "Marketplace: preliminary review feedback generally takes up to 10 business days; functional review up to 10 weeks for new submissions (6 weeks for changes to published apps). Times vary with volume. Workspace admin approval time: unknown.",
+    "confidence": "high",
+    "basis": "official_docs",
+    "sources": [
+      {
+        "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+        "date": null
+      }
+    ]
+  },
+  "oauthDocs": {
+    "available": true,
+    "links": [
+      {
+        "title": "App lifecycle and distribution",
+        "url": "https://docs.slack.dev/app-management/distribution/",
+        "lastModified": null
+      },
+      {
+        "title": "Installing with OAuth",
+        "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+        "lastModified": null
+      },
+      {
+        "title": "Marketplace review guide",
+        "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+        "lastModified": null
+      },
+      {
+        "title": "Marketplace guidelines and requirements",
+        "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+        "lastModified": null
+      }
+    ],
+    "status": "live"
+  },
+  "accessWithoutVerification": [
+    {
+      "text": "A new app can be installed in its own workspace.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/app-management/distribution/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "After activating public distribution, an unlisted app can be installed in other workspaces through OAuth without a Marketplace listing, subject to each workspace's admin controls.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/app-management/distribution/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Commercially distributed non-Marketplace apps get 1 request per minute and at most 15 objects on conversations.history and conversations.replies. This applies to apps created after May 29, 2025 and new installs of existing unlisted apps; internal customer-built apps are exempt.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+          "date": "2025-05-29"
+        }
+      ]
+    }
+  ],
+  "accessRequiringVerification": [
+    {
+      "text": "A Marketplace listing requires Slack review.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/app-management/distribution/",
+          "date": null
+        },
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Slack's API terms update says the Marketplace is the only appropriate channel for commercially distributing apps built with Slack APIs.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/changelog/2025/05/29/tos-updates/",
+          "date": "2025-05-29"
+        }
+      ]
+    },
+    {
+      "text": "Workspaces with app approval turned on need an owner or app manager to approve requested apps.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+          "date": null
+        },
+        {
+          "url": "https://docs.slack.dev/app-management/distribution/",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Redirect URLs must use HTTPS and contain no # anchor; redirect_uri must match or be a subdirectory of a configured URL.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Public distribution requires OAuth 2.0 and SSL on OAuth redirect and request URLs.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/app-management/distribution/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Marketplace: at least 10 installs on active workspaces, kept for the whole review. The guidelines page words the bar differently (unsuitable if under 10 active workspaces and under 20 monthly active users), so plan for at least 10 workspaces.",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+          "date": "2026-09-01"
+        },
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Marketplace: a privacy policy linked from your landing page (collection, use, retention, access and deletion, contact) and public support without a login, with responses expected within 2 business days.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "text": "Slack data must not be used to train large language models.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Apps that export or back up message data, or that lack in-Slack functionality (for example sign-in only or MCP server only), are listed as unsuitable for the Marketplace.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "AI apps need disclaimers and disclosures about the model, retention and data residency.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "text": "Unknown. The review guide and distribution page checked state no Slack fee.",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+          "date": null
+        },
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/distributing-your-app-in-the-slack-marketplace/",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Decide the distribution path",
+      "detail": "Own workspace, unlisted, or Marketplace. Check the history rate limit and the commercial distribution term first.",
+      "who": "you",
+      "ifBlocked": "If your product depends on bulk message history and cannot be listed, reconsider the design.",
+      "sources": [
+        "https://docs.slack.dev/app-management/distribution/",
+        "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+        "https://docs.slack.dev/changelog/2025/05/29/tos-updates/"
+      ]
+    },
+    {
+      "title": "Create the app",
+      "detail": "Create a Slack app in the workspace you will develop in and copy the client ID and secret.",
+      "who": "you",
+      "ifBlocked": "If your workspace restricts apps, ask an owner or use a workspace you control.",
+      "sources": [
+        "https://docs.slack.dev/app-management/distribution/",
+        "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace"
+      ]
+    },
+    {
+      "title": "Configure redirect URL and scopes",
+      "detail": "Add an HTTPS redirect URL under App Management and choose minimal bot or user scopes.",
+      "who": "you",
+      "ifBlocked": "Use an HTTPS tunnel or deployed URL for development.",
+      "sources": [
+        "https://docs.slack.dev/authentication/installing-with-oauth"
+      ]
+    },
+    {
+      "title": "Implement OAuth",
+      "detail": "Redirect to https://slack.com/oauth/v2/authorize (scope for bot, user_scope for user), then call oauth.v2.access. The code expires after 10 minutes. Verify state.",
+      "who": "agent",
+      "ifBlocked": "Send the same redirect_uri in both calls and exchange the code promptly.",
+      "sources": [
+        "https://docs.slack.dev/authentication/installing-with-oauth"
+      ]
+    },
+    {
+      "title": "Activate public distribution",
+      "detail": "Manage Distribution > complete the checklist > Activate Public Distribution.",
+      "who": "you",
+      "ifBlocked": "Fix each unchecked item, such as non-HTTPS URLs.",
+      "sources": [
+        "https://docs.slack.dev/app-management/distribution/"
+      ]
+    },
+    {
+      "title": "Prepare and submit for the Marketplace (optional)",
+      "detail": "Reach the install minimum, publish privacy and support pages, justify scopes, then submit.",
+      "who": "you",
+      "ifBlocked": "Resubmitting during preliminary review resets your queue place, so fix all feedback together.",
+      "sources": [
+        "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+        "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+        "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+      ]
+    }
+  ],
+  "commonIssues": [
+    {
+      "issue": "Cannot install in a customer workspace",
+      "fixable": "unclear",
+      "fix": "Ask the user to request approval from a workspace owner or app manager.",
+      "confidence": "high",
+      "sources": [
+        "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
+        "https://docs.slack.dev/app-management/distribution/"
+      ]
+    },
+    {
+      "issue": "History calls are heavily rate limited",
+      "fixable": "unclear",
+      "fix": "Respect Retry-After and design around events; Marketplace approval avoids this reduced limit.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/"
+      ]
+    },
+    {
+      "issue": "Scopes cannot be reduced by reinstalling",
+      "fixable": "yes",
+      "fix": "Scopes are additive; revoke the token and install again with fewer scopes.",
+      "confidence": "high",
+      "sources": [
+        "https://docs.slack.dev/authentication/installing-with-oauth"
+      ]
+    },
+    {
+      "issue": "Marketplace review takes a long time",
+      "fixable": "no",
+      "fix": "Submit early. One developer reports about four months in the queue; this is a single report.",
+      "confidence": "low",
+      "sources": [
+        "https://levelup.gitconnected.com/how-i-published-my-own-app-in-the-slack-marketplace-and-what-the-docs-didnt-tell-me-776e365d0426?gi=159b6a7b53d9"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "Nothing here was tried by a human.",
+    "Install minimum wording conflicts: the 2026-09-01 changelog says 10 installs; the guidelines page adds a 20 monthly active user condition.",
+    "The older api.slack.com copy of the review page says preliminary feedback takes up to 1 week; the docs.slack.dev figure is used.",
+    "Workspace admin approval time is unknown.",
+    "Rate limit information comes from a 2025 changelog; later changes may exist that were not found."
+  ]
+}

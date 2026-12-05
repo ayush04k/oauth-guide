@@ -1,0 +1,389 @@
+{
+  "app": "Gmail",
+  "website": "https://mail.google.com",
+  "provider": "Google",
+  "generatedAt": "2026-12-05",
+  "testedStatus": "docs_only",
+  "verdict": {
+    "difficulty": "hard",
+    "reason": "Testing is easy, but public use of most mailbox scopes needs restricted-scope verification, and a security assessment if data passes through a server. Send-only (gmail.send, sensitive) is a lighter path."
+  },
+  "setupTime": {
+    "text": "Unknown. The official pages checked give no setup time.",
+    "confidence": "high",
+    "basis": "official_docs",
+    "sources": [
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/quickstart/python",
+        "date": "2026-11-18"
+      }
+    ]
+  },
+  "approvalWait": {
+    "text": "Estimates, not guaranteed: brand verification 2-3 business days; sensitive scopes about 10 business days; restricted scopes about 6 weeks (other official wording: several weeks).",
+    "confidence": "medium",
+    "basis": "official_docs",
+    "sources": [
+      {
+        "url": "https://support.google.com/cloud/answer/13463817",
+        "date": null
+      },
+      {
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "date": "2026-11-18"
+      },
+      {
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+        "date": "2026-11-18"
+      }
+    ]
+  },
+  "oauthDocs": {
+    "available": true,
+    "links": [
+      {
+        "title": "Choose Gmail API scopes",
+        "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+        "lastModified": "2026-09-10"
+      },
+      {
+        "title": "Using OAuth 2.0 to access Google APIs",
+        "url": "https://developers.google.com/identity/protocols/oauth2",
+        "lastModified": "2026-11-19"
+      },
+      {
+        "title": "Web server applications",
+        "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+        "lastModified": null
+      },
+      {
+        "title": "Restricted scope verification",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "lastModified": "2026-11-18"
+      },
+      {
+        "title": "Sensitive scope verification",
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+        "lastModified": "2026-11-18"
+      },
+      {
+        "title": "Gmail API Python quickstart",
+        "url": "https://developers.google.com/workspace/gmail/api/quickstart/python",
+        "lastModified": "2026-11-18"
+      }
+    ],
+    "status": "live"
+  },
+  "accessWithoutVerification": [
+    {
+      "text": "Testing status (external): up to 100 listed test users. With Gmail scopes, authorizations and refresh tokens expire after 7 days.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://support.google.com/cloud/answer/15549945",
+          "date": null
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "text": "Unverified apps showing the warning screen are capped at 100 new users over the project lifetime.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://support.google.com/cloud/answer/15549945",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Verification is not needed for cases such as personal use, internal use within your Workspace or Cloud Identity organization, or admin-trusted apps; conditions and limits apply.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://support.google.com/cloud/answer/13464323",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "gmail.labels is classified non-sensitive.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "date": "2026-09-10"
+        }
+      ]
+    }
+  ],
+  "accessRequiringVerification": [
+    {
+      "text": "gmail.send is sensitive and needs sensitive-scope verification for public use.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "date": "2026-09-10"
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "text": "Restricted: https://mail.google.com/, gmail.readonly, gmail.compose, gmail.insert, gmail.modify, gmail.metadata, gmail.settings.basic and gmail.settings.sharing.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "date": "2026-09-10"
+        }
+      ]
+    },
+    {
+      "text": "Restricted data accessed from or through a third-party server needs a security assessment (CASA), renewed at least every 12 months.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "date": "2026-11-18"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Verified branding, verified authorized domains in Search Console, and a public home page and privacy policy on the same domain.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "text": "A justification for each scope, explaining why a narrower one is not enough.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "text": "A demo video (unlisted on YouTube) showing the English consent flow, app name, client ID in the address bar and how each scope is used.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "date": "2026-11-18"
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "text": "Gmail restricted scopes are limited to approved use cases, such as email clients, email backup, productivity apps, and reporting or monitoring for the user's benefit.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+          "date": "2026-09-03"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "text": "Limited Use: use data only for prominent user-facing features; no selling it, no advertising use, no creditworthiness or lending use.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/terms/api-services-user-data-policy",
+          "date": "2024-02-15"
+        }
+      ]
+    },
+    {
+      "text": "Human access to user data is allowed only in narrow cases, such as with the user's affirmative agreement or for security or legal reasons.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/terms/api-services-user-data-policy",
+          "date": "2024-02-15"
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "text": "The Gmail verification pages checked give no assessment price. The assessor is a third party; get a quote.",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "text": "For comparison only: Google's Health API page (a different API) quotes $500-4,500 in assessor fees, taking 2-3 weeks (tier 2) or 4-6 weeks (tier 3). Gmail costs may differ.",
+      "confidence": "low",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/health/app-verification",
+          "date": "2026-11-04"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Pick the narrowest scope",
+      "detail": "Check each scope's class before writing code. Use gmail.send if you only send.",
+      "who": "you",
+      "ifBlocked": "If a restricted scope is unavoidable, budget for verification and assessment.",
+      "sources": [
+        "https://developers.google.com/workspace/gmail/api/auth/scopes"
+      ]
+    },
+    {
+      "title": "Create a project and enable the Gmail API",
+      "detail": "In Google Cloud console, create or select a project and enable the Gmail API.",
+      "who": "you",
+      "ifBlocked": "If you cannot create or configure a project, ask your Google Workspace or Cloud administrator.",
+      "sources": [
+        "https://developers.google.com/workspace/gmail/api/quickstart/python"
+      ]
+    },
+    {
+      "title": "Configure Google Auth platform",
+      "detail": "Set Branding and contacts. For consumer Gmail users choose External audience and add test users. (The quickstart picks Internal, which is only for your own organization.) Declare scopes.",
+      "who": "you",
+      "ifBlocked": "org_internal errors mean the audience is limited to one organization.",
+      "sources": [
+        "https://developers.google.com/workspace/gmail/api/quickstart/python",
+        "https://support.google.com/cloud/answer/15549945",
+        "https://developers.google.com/identity/protocols/oauth2/web-server"
+      ]
+    },
+    {
+      "title": "Create an OAuth client",
+      "detail": "Google Auth platform > Clients > Create Client. Choose Web application for a hosted app and add exact redirect URIs.",
+      "who": "you",
+      "ifBlocked": "For redirect_uri_mismatch, match scheme, case and trailing slash exactly.",
+      "sources": [
+        "https://developers.google.com/workspace/gmail/api/quickstart/python",
+        "https://developers.google.com/identity/protocols/oauth2/web-server"
+      ]
+    },
+    {
+      "title": "Implement OAuth",
+      "detail": "Use the authorization code flow with state; set access_type=offline for a refresh token. Store tokens encrypted.",
+      "who": "agent",
+      "ifBlocked": "If no refresh token returns on a repeat consent, prompt=consent can force the consent screen.",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2/web-server"
+      ]
+    },
+    {
+      "title": "Submit verification",
+      "detail": "Move to In production, then submit branding, domain, privacy policy, justifications and demo video.",
+      "who": "you",
+      "ifBlocked": "Answer reviewer emails promptly; monitor the project contact addresses.",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+        "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "https://support.google.com/cloud/answer/15549945"
+      ]
+    },
+    {
+      "title": "Complete the security assessment if required",
+      "detail": "Follow Google's instructions to use an authorized assessor and repeat yearly.",
+      "who": "you",
+      "ifBlocked": "To avoid it, check whether data can stay off third-party servers, or use a narrower scope.",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+      ]
+    }
+  ],
+  "commonIssues": [
+    {
+      "issue": "Refresh token stops after 7 days",
+      "fixable": "yes",
+      "fix": "The project is External and in Testing. Moving to production removes this Testing limit; verification may still be required.",
+      "confidence": "high",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2",
+        "https://support.google.com/cloud/answer/15549945"
+      ]
+    },
+    {
+      "issue": "Refresh token stops after a password change",
+      "fixable": "yes",
+      "fix": "Expected with Gmail scopes; ask the user to authorize again.",
+      "confidence": "high",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2"
+      ]
+    },
+    {
+      "issue": "Old refresh tokens become invalid",
+      "fixable": "yes",
+      "fix": "Limit is 100 refresh tokens per Google Account per client ID; reuse stored tokens.",
+      "confidence": "high",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2"
+      ]
+    },
+    {
+      "issue": "admin_policy_enforced",
+      "fixable": "unclear",
+      "fix": "The user's Workspace admin must allow the app or scopes.",
+      "confidence": "high",
+      "sources": [
+        "https://developers.google.com/identity/protocols/oauth2/web-server"
+      ]
+    },
+    {
+      "issue": "No verification email weeks after submitting",
+      "fixable": "unclear",
+      "fix": "One developer reported 3+ weeks of silence on non-Gmail restricted scopes. Check the contact inbox and ask on Google's forum.",
+      "confidence": "low",
+      "sources": [
+        "https://discuss.google.dev/t/restricted-scope-oauth-verification-no-first-email-3-weeks-after-submission-casa-assessor-blocked/378566"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "Nothing here was tried by a human.",
+    "Gmail security assessment cost and duration were not found in official Gmail pages.",
+    "Review times are estimates; real cases may take longer. A Google help page says verification might require several months in some cases.",
+    "The web server page was only partly read; its redirect URI validation table was not checked.",
+    "Whether your architecture counts as server access decides whether assessment applies; confirm with Google."
+  ]
+}

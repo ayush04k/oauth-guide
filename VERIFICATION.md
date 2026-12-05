@@ -1,0 +1,50 @@
+# Verification notes (2026-12-05)
+
+All four guides are `docs_only`. No app was registered, no console was opened and no flow was run.
+
+**Method limit:** pages were read through a fetch tool that returns a model-written summary, sometimes with short quotes, not the raw page. "Checked" below means checked against that output. A person should open the pages before relying on exact wording or numbers.
+
+## Re-fetched after drafting
+
+| Claim | Page | Result |
+|---|---|---|
+| Slack: 10 active-workspace installs, held through review (2026-09-01) | docs.slack.dev changelog | Matches |
+| Slack: preliminary up to 10 business days; functional up to 10 weeks new, 6 weeks resubmissions | Marketplace review guide | Matches |
+| GitHub: 8-hour access token, 6-month unused refresh token, 10-token limit, wildcard matching for single-callback apps before 2026-08-03 | Authorizing OAuth apps | Matches (quoted) |
+| Google: 100 test users, 7-day expiry, 100 new-user cap | Help 15549945 | Matches |
+| Gmail: send sensitive; readonly and modify restricted; labels non-sensitive | Gmail scopes | Matches |
+| Health API assessor fees $500-4,500, 2-3 / 4-6 weeks | Google Health API app verification | Matches; page date 2026-11-04 added |
+| Slack: Marketplace is the only appropriate channel for commercial distribution (2025-05-29) | API Terms of Service updates | Matches (short quote); the changelog was read, not the full terms |
+| LinkedIn: Community Management limited to registered organizations | CM app review | Matches |
+| LinkedIn: endpoints, 30-minute code, 60-day token, partner-only programmatic refresh | Authorization code flow | Matches |
+
+## Read once during research, not re-fetched
+
+All other official-page claims, including Slack rate limits, guidelines and OAuth rules; GitHub organization restrictions, registration limits and Marketplace requirements; Google verification durations, requirements and policies; LinkedIn products, rate limits, tiers and data restrictions.
+
+## Corrected
+
+- LinkedIn: the CM review page says a rejected app cannot re-apply and a new app is needed. Added to the guide. The same page does **not** say a first application needs a new app with no other products; that stays a low-confidence vendor claim.
+- Gmail: added the Health API page date; replaced an unsourced note about project-creation restrictions with neutral advice.
+- Community posts contradicting the official Gmail scope table (calling gmail.send restricted, or gmail.readonly or gmail.modify sensitive) were not used for classification.
+- An older api.slack.com copy says preliminary feedback takes up to 1 week; the docs.slack.dev figure (10 business days) was used.
+- LinkedIn's "no fixed timeline" statement applies to restricted APIs, so it was not applied to Community Management.
+
+- Gmail approval wait lowered from high to medium confidence because official sources word the restricted-review duration differently.
+- LinkedIn Page approval reworded: 30 days is the admin's deadline, not an expected wait.
+
+## Conflicts left open
+
+- Slack install bar: changelog (10 installs) vs guidelines page (unsuitable if under 10 workspaces and under 20 monthly active users). Marked medium.
+- Google restricted review: "about 6 weeks" (Help FAQ, not guaranteed) vs "several weeks" (developer docs); another Help page, seen only in a search excerpt, mentions several months in some cases.
+
+## Could not be verified
+
+- **Not fetched:** LinkedIn Help pages a1667239 and a548360 (robots rules). LinkedIn API Terms of Use (robots rules). LinkedIn community-management-overview (client error). An earlier GitHub troubleshooting URL failed; the `/maintaining-oauth-apps/` page was used instead.
+- **Search excerpts only (not opened):** LinkedIn Help a1667239, a548360 and a1665329 (app fields, Page approval, 30 days); LinkedIn API Terms; the Slack developer's four-month review story; the Google forum report; all LinkedIn blog sources (dev.to, social-api.ai, postzen.dev).
+- Google web-server OAuth page was only partly read.
+- **No source found:** setup time for GitHub, Slack or Gmail; approval time for GitHub organization owners, Slack workspace admins or LinkedIn Page admins; official LinkedIn Community Management review time; Gmail security assessment price; an explicit statement that any of these registrations is free.
+- **General practice or inferred UI steps, not confirmed on the cited pages:** creating and storing the GitHub client secret; state/PKCE advice where a page did not mention it (including Slack state); the exact Slack app-creation clicks; Google project selection; storing Gmail tokens encrypted; HTTPS tunnel advice.
+- The difficulty verdicts are our judgment, not a provider statement.
+- Shape was checked with an inline script against the guide spec (keys and enum values). There is no formal JSON Schema file, and nothing was rendered in the app.
+- Links were not separately tested for availability beyond the fetches and searches above.

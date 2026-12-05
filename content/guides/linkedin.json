@@ -1,0 +1,387 @@
+{
+  "app": "LinkedIn",
+  "website": "https://www.linkedin.com",
+  "provider": "LinkedIn",
+  "generatedAt": "2026-12-05",
+  "testedStatus": "docs_only",
+  "verdict": {
+    "difficulty": "medium",
+    "reason": "Sign-in and posting as the signed-in member are self-serve. Company Page management needs a reviewed application open only to registered organizations, which is much harder."
+  },
+  "setupTime": {
+    "text": "About 15 minutes to a working token for a personal posting script, according to one developer. Not verified.",
+    "confidence": "low",
+    "basis": "community",
+    "sources": [
+      {
+        "url": "https://dev.to/broke2builtai/how-to-post-to-linkedin-from-a-script-the-15-minute-oauth-walkthrough-2026-58fp",
+        "date": null
+      }
+    ]
+  },
+  "approvalWait": {
+    "text": "Self-serve products are added without a partner application. Community Management review time: unknown officially; one vendor blog says 1-4 weeks.",
+    "confidence": "low",
+    "basis": "community",
+    "sources": [
+      {
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "date": "2025-06-26"
+      },
+      {
+        "url": "https://social-api.ai/blog/does-linkedin-have-an-api",
+        "date": null
+      }
+    ]
+  },
+  "oauthDocs": {
+    "available": true,
+    "links": [
+      {
+        "title": "Getting access",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "lastModified": "2025-06-26"
+      },
+      {
+        "title": "Authorization code flow",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+        "lastModified": "2025-11-17"
+      },
+      {
+        "title": "Sign In with LinkedIn using OpenID Connect",
+        "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+        "lastModified": "2025-02-05"
+      },
+      {
+        "title": "Share on LinkedIn",
+        "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+        "lastModified": "2025-02-05"
+      },
+      {
+        "title": "Community Management app review",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+        "lastModified": null
+      },
+      {
+        "title": "Increasing access",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+        "lastModified": "2026-10-19"
+      }
+    ],
+    "status": "live"
+  },
+  "accessWithoutVerification": [
+    {
+      "text": "Sign In with LinkedIn using OpenID Connect (openid, profile, email) is added from the Products tab.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "date": "2025-06-26"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+          "date": "2025-02-05"
+        }
+      ]
+    },
+    {
+      "text": "Share on LinkedIn (w_member_social) lets the app post, comment and like for the authenticated member; limits are 150 requests per member and 100,000 per app per day.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "date": "2025-06-26"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+          "date": "2025-02-05"
+        }
+      ]
+    }
+  ],
+  "accessRequiringVerification": [
+    {
+      "text": "Community Management APIs need an access request that LinkedIn reviews (Development tier), then a separate Standard tier review.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Development tier is limited to 500 calls per app and 100 per member per 24 hours, with no BATCH_GET or social action webhooks, and 12 months to finish integration.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+          "date": "2026-10-19"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "text": "App creation asks for a name, a LinkedIn Page, a privacy policy URL and a logo (seen in search results of LinkedIn Help; page not opened).",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "A Page super admin must approve or deny the app association and has 30 days to do so; this is a deadline, not a typical wait. LinkedIn Help also mentions a default Page for individual developers.",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/help/lms/answer/a548360",
+          "date": null
+        },
+        {
+          "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Redirect URLs must be absolute HTTPS URLs without #, registered in the Auth tab.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+          "date": "2025-11-17"
+        }
+      ]
+    },
+    {
+      "text": "Community Management: registered legal organization, commercial use, business email, organization details, website, privacy policy and Page super admin verification.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "date": null
+        }
+      ]
+    },
+    {
+      "text": "Standard tier also needs a screencast, use case description and test credentials.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "text": "Marketing API member data must not be used for advertising, sales or recruiting, exported or transferred, or combined with other data.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+          "date": "2025-08-29"
+        }
+      ]
+    },
+    {
+      "text": "Marketing API storage limits: member social activity 48 hours, most member profile data 24 hours.",
+      "confidence": "high",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases",
+          "date": "2025-08-29"
+        }
+      ]
+    },
+    {
+      "text": "The API Terms of Use restrict storing content except where expressly permitted (read from a search excerpt only).",
+      "confidence": "medium",
+      "basis": "official_docs",
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+          "date": null
+        }
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "text": "Unknown officially. The official access page checked states no price; a community guide reports no API fees.",
+      "confidence": "low",
+      "basis": "community",
+      "sources": [
+        {
+          "url": "https://www.postzen.dev/blog/linkedin-api-pricing",
+          "date": null
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "date": "2025-06-26"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Decide which product you need",
+      "detail": "Identity and personal posting are self-serve; Page management needs review.",
+      "who": "you",
+      "ifBlocked": "Individuals without a registered organization cannot meet the Community Management requirements.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+      ]
+    },
+    {
+      "title": "Create the app",
+      "detail": "In the LinkedIn Developer Portal, create an app with name, Page, privacy policy URL and logo.",
+      "who": "you",
+      "ifBlocked": "Without a Page, create one or follow the individual-developer default Page option.",
+      "sources": [
+        "https://www.linkedin.com/help/linkedin/answer/a1667239",
+        "https://www.linkedin.com/help/lms/answer/a548360"
+      ]
+    },
+    {
+      "title": "Verify the Page association",
+      "detail": "Send the verification URL from app Settings to a Page super admin.",
+      "who": "you",
+      "ifBlocked": "If you are not the admin, ask them early.",
+      "sources": [
+        "https://www.linkedin.com/help/linkedin/answer/a1665329"
+      ]
+    },
+    {
+      "title": "Add products",
+      "detail": "Products tab: add Sign In with LinkedIn using OpenID Connect and/or Share on LinkedIn.",
+      "who": "you",
+      "ifBlocked": "Invalid scope errors can mean the matching product is not added.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin"
+      ]
+    },
+    {
+      "title": "Register redirect URL",
+      "detail": "In the Auth tab add the exact HTTPS callback and copy client ID and secret.",
+      "who": "you",
+      "ifBlocked": "Use an HTTPS development URL.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+      ]
+    },
+    {
+      "title": "Implement OAuth",
+      "detail": "Redirect to https://www.linkedin.com/oauth/v2/authorization with state and scopes (openid profile email, plus w_member_social if posting); exchange at https://www.linkedin.com/oauth/v2/accessToken; validate the ID token. Ignore the old liteprofile/emailaddress scopes in the flow page sample.",
+      "who": "agent",
+      "ifBlocked": "The code lasts 30 minutes; restart authorization if it expired.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+        "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2"
+      ]
+    },
+    {
+      "title": "Plan for token expiry",
+      "detail": "Access tokens last 60 days. Programmatic refresh is limited to some partners.",
+      "who": "agent",
+      "ifBlocked": "Prompt the member to authorize again before expiry.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+      ]
+    },
+    {
+      "title": "Apply for Community Management (optional)",
+      "detail": "Submit the Development tier form; integrate, then apply for Standard with a screencast. Community reports say to use a new app with no other products.",
+      "who": "you",
+      "ifBlocked": "After a rejection you cannot re-apply with the same app; create a new one. For status questions, contact LinkedIn Developer Support.",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+        "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-11",
+        "https://social-api.ai/blog/does-linkedin-have-an-api"
+      ]
+    }
+  ],
+  "commonIssues": [
+    {
+      "issue": "Redirect_uri doesn't match",
+      "fixable": "yes",
+      "fix": "Register the exact absolute HTTPS URL.",
+      "confidence": "high",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+      ]
+    },
+    {
+      "issue": "Invalid scope",
+      "fixable": "yes",
+      "fix": "Add the product that grants the scope, then request only granted scopes.",
+      "confidence": "medium",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+        "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin"
+      ]
+    },
+    {
+      "issue": "No refresh token",
+      "fixable": "unclear",
+      "fix": "Re-run authorization; programmatic refresh is partner-limited.",
+      "confidence": "high",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+      ]
+    },
+    {
+      "issue": "email missing from sign-in response",
+      "fixable": "yes",
+      "fix": "Treat email and email_verified as optional.",
+      "confidence": "high",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2"
+      ]
+    },
+    {
+      "issue": "Community Management option unavailable on an existing app",
+      "fixable": "unclear",
+      "fix": "A vendor blog says to request it from a new app without other products.",
+      "confidence": "low",
+      "sources": [
+        "https://social-api.ai/blog/does-linkedin-have-an-api"
+      ]
+    },
+    {
+      "issue": "Community Management application rejected",
+      "fixable": "unclear",
+      "fix": "Create a new app to apply again; the rejected app cannot re-apply. Approval is not guaranteed.",
+      "confidence": "high",
+      "sources": [
+        "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+      ]
+    }
+  ],
+  "uncertainties": [
+    "Nothing here was tried by a human.",
+    "LinkedIn Help pages and the API Terms could not be fetched (robots rules); claims from them rely on search excerpts.",
+    "Community Management review time has no official figure that we found.",
+    "The new-app-only rule for Community Management was not confirmed on an official page.",
+    "Some self-serve doc pages were last updated in early 2025.",
+    "Marketing data rules apply to Marketing APIs; self-serve products are governed by other terms that were not fully read."
+  ]
+}
