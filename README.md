@@ -19,7 +19,7 @@ npm run build
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | none | Required. Server side only. |
-| `OPENAI_MODEL` | `gpt-6.2-sol` | Must support Responses web search and structured outputs. |
+| `OPENAI_MODEL` | `gpt-6-luna` | Must support Responses web search and structured outputs. |
 | `OPENAI_REASONING_EFFORT` | `medium` | Lower it if runs hit the time limit. |
 | `RATE_LIMIT_PER_HOUR` | `5` | Generations per IP. |
 | `MOCK_OPENAI` | unset | `1` replays a fictional stream, no key needed. Ignored in Vercel production. |
@@ -41,7 +41,7 @@ Seed guides are `content/guides/<slug>.json`, served at `/guides/<slug>`. Invali
 - **No database.** The guide lives in the link. The hash is not sent to the server.
 - **Share links are untrusted.** They are schema-checked, only `http(s)` URLs become links, `tested` is stripped, and the page says the content can be edited.
 - **One schema** (`lib/schema.ts`) drives the model's output format and validates model output, seed files and share links.
-- **Default model** `gpt-6.2-sol`: the cheaper of the two larger current models, listed with web search, structured outputs and streaming (OpenAI model page, checked 2026-12-05).
+- **Default model** `gpt-6-luna`: the low-cost current model, listed with web search, structured outputs and streaming (OpenAI model page, checked 2026-12-05). Set `OPENAI_MODEL` to a stronger model if guide quality is weak.
 
 ## Limitations
 

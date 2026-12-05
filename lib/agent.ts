@@ -9,7 +9,7 @@ export type Progress =
   | { type: "guide"; guide: Guide }
   | { type: "error"; message: string };
 
-export const DEFAULT_MODEL = "gpt-6.2-sol";
+export const DEFAULT_MODEL = "gpt-6-luna";
 
 export function buildRequest(instructions: string, query: string, today: string) {
   return {
