@@ -62,10 +62,11 @@ Seed guides are `content/guides/<slug>.json`, served at `/guides/<slug>`. Invali
 - A run is cut off at 280 seconds. There is no resume; closing the tab loses it.
 - Share links are long (a few thousand characters) and some chat tools may truncate them. They cannot be revoked and have no link preview of their own.
 - Public docs only: nothing behind a login or partner portal. Social sites appear only if web search returns them.
-- The app has not been run against the real OpenAI API (see below).
+- A true statement can show "No source": in the first real run, a step with no source was later found to be supported by an official page. Whether the model omitted the citation or the filter removed it was not determined. "No source" means unconfirmed here, not false.
+- Live generation has had one recorded real run (see below), so quality, run time and cost are not characterised.
 
 ## Verification
 
 The GitHub seed guide is `partly_tested`: only app registration was tried, by an agent in a browser on 2026-12-05 (the user signed in). Client secret, authorization flow, token exchange, organization restrictions and Marketplace were not tested. The other three seed guides are `docs_only`: setup not attempted. See [VERIFICATION.md](VERIFICATION.md) for what was re-checked, corrected and left open. The citation-filtering rules apply to live-generated guides, not to the seed guides.
 
-Live generation has not yet been run against the real API.
+First recorded real run: a Notion guide generated on the deployed site on 2026-12-05. It completed; the citation filter removed 2 cited URLs and left some items unsourced. Run duration, cost and share-link reopening were not recorded. Details are in [VERIFICATION.md](VERIFICATION.md).

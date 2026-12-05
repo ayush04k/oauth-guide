@@ -74,3 +74,25 @@ An agent registered a test OAuth app in a built-in browser after the user signed
 | Nothing on Device Flow default | Unchecked | Added |
 
 **Not tested:** client secret generation, authorization flow, token exchange, token expiry and refresh, organization restrictions, Marketplace, cost.
+
+## First recorded real run: Notion (2026-12-05)
+
+The user generated a Notion guide on the deployed site and sent screenshots. The results and the follow-up check below were relayed from that session.
+
+**Result**
+
+- Verdict: easy. Setup estimate: 30-90 minutes.
+- The citation filter removed 2 cited URLs.
+- At least step 1 and one common issue (page picker access) showed "No source".
+
+**Checked afterwards against official docs, via web search**
+
+| Claim in the guide | Page | Result |
+|---|---|---|
+| Marketplace response in 5-10 business days | https://developers.notion.com/guides/get-started/marketplace-listing | Matches |
+| Authorization needs no Marketplace review | https://developers.notion.com/guides/get-started/authorization | Matches |
+| Installation scope "Any workspace" is permanent (step 1, shown unsourced) | https://developers.notion.com/guides/get-started/marketplace-listing | Supported, so a true claim was shown without a source |
+
+The cause of the missing source (model omission or citation filter) was not determined.
+
+**Not checked or not recorded:** the developer report of about 24 business days; the other claims in the guide; run duration; cost; reopening the share link.
