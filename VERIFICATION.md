@@ -1,6 +1,6 @@
 # Verification notes (2026-12-05)
 
-All four guides are `docs_only`. No app was registered, no console was opened and no flow was run.
+Gmail, Slack and LinkedIn are `docs_only`: no app was registered, no console was opened and no flow was run. GitHub is `partly_tested` (see "GitHub registration test" below). The sections before it describe the documentation research.
 
 **Method limit:** pages were read through a fetch tool that returns a model-written summary, sometimes with short quotes, not the raw page. "Checked" below means checked against that output. A person should open the pages before relying on exact wording or numbers.
 
@@ -48,3 +48,29 @@ All other official-page claims, including Slack rate limits, guidelines and OAut
 - The difficulty verdicts are our judgment, not a provider statement.
 - Shape was checked with an inline script against the guide spec (keys and enum values). There is no formal JSON Schema file, and nothing was rendered in the app.
 - Links were not separately tested for availability beyond the fetches and searches above.
+
+## GitHub registration test (2026-12-05)
+
+An agent registered a test OAuth app in a built-in browser after the user signed in. One run, one account. The observations below were relayed from that session.
+
+**Observed**
+
+- Form at `github.com/settings/applications/new`: Application name and Homepage URL required, description optional.
+- "Redirect URIs" section: up to 10, "Add redirect URI" button, per-URI "Allow wildcard matching" (unchecked).
+- "Enable Device Flow" unchecked. "Expire user access tokens" checked by default (provides a refresh_token).
+- "Register application" created the app immediately ("Application created successfully"). No review or terms checkbox shown.
+- The settings page showed the client ID and the owner, with a button to list in Marketplace.
+- Filling in and submitting took under a couple of minutes (not precisely timed).
+
+**Compared with the earlier guide**
+
+| Earlier guide said | Observed | Change |
+|---|---|---|
+| Setup time unknown | Registration under a couple of minutes | Updated; time to a working flow still unknown |
+| "Authorization callback URL" field | "Redirect URIs" section, up to 10, wildcard option per URI | Wording corrected. The 10 limit matches |
+| Callback URL required | Not checked whether it can be empty | Kept as a docs claim, medium |
+| No review described in docs (medium) | Created immediately, no review or terms checkbox | Now tested |
+| Expiry "where enabled" | Expiry checked by default | Updated |
+| Nothing on Device Flow default | Unchecked | Added |
+
+**Not tested:** client secret generation, authorization flow, token exchange, token expiry and refresh, organization restrictions, Marketplace, cost.

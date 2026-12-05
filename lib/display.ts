@@ -12,10 +12,13 @@ export const CONFIDENCE: Record<Confidence, { label: string; meaning: string; ac
 };
 
 export const BASIS: Record<Basis, string> = {
-  tested: "Tested",
+  tested: "Tested directly",
   official_docs: "Official docs",
   community: "Community reports",
 };
+
+/** Tooltip text for claims that were observed rather than read. */
+export const TESTED_MEANING = "Observed directly in a test of this step. It may differ for your account.";
 
 export const HOW_TO_READ = [
   "Start with the three cards: difficulty, setup time and approval wait.",
@@ -23,9 +26,9 @@ export const HOW_TO_READ = [
   "In Steps, “Agent” is work a coding agent can do. “You” needs your account or decision.",
 ];
 
-export const statusLine = (partlyTested: boolean, shared: boolean) =>
+export const statusLine = (partlyTested: boolean, shared: boolean, note?: string) =>
   partlyTested
-    ? "Partly tested. Check each item's basis."
+    ? (note ?? "Partly tested. Check each item's basis.")
     : shared
       ? "Compiled from web sources. Setup not attempted."
       : "Checked against documentation. Setup not attempted.";

@@ -19,6 +19,7 @@ export function decodeGuide(hash: string): Guide {
   return {
     ...guide,
     testedStatus: "docs_only",
+    testedNote: undefined,
     setupTime: strip(guide.setupTime),
     approvalWait: strip(guide.approvalWait),
     accessWithoutVerification: guide.accessWithoutVerification.map(strip),

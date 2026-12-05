@@ -44,8 +44,8 @@ function Evidence({ claim }: { claim: Claim }) {
   return (
     <>
       <div className="evidence">
-        <ConfidenceTag level={claim.confidence} />
-        <span className="basis">{BASIS[claim.basis]}</span>
+        <ConfidenceTag level={claim.confidence} tested={claim.basis === "tested"} />
+        <span className={claim.basis === "tested" ? "basis tested" : "basis"}>{BASIS[claim.basis]}</span>
       </div>
       <Sources items={claim.sources} />
     </>
@@ -117,7 +117,7 @@ export default function GuideView({ guide, shared = false }: { guide: Guide; sha
             <li key={line}>{line}</li>
           ))}
         </ol>
-        <p className="status">{statusLine(guide.testedStatus === "partly_tested", shared)}</p>
+        <p className="status">{statusLine(guide.testedStatus === "partly_tested", shared, guide.testedNote)}</p>
       </aside>
 
       <div className="summary">

@@ -1,12 +1,12 @@
 "use client";
 import { Info, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
-import { CONFIDENCE } from "../lib/display.ts";
+import { CONFIDENCE, TESTED_MEANING } from "../lib/display.ts";
 import type { Confidence } from "../lib/schema.ts";
 
 const ICON = { high: ShieldCheck, medium: Info, low: TriangleAlert };
 
-export default function ConfidenceTag({ level }: { level: Confidence }) {
+export default function ConfidenceTag({ level, tested = false }: { level: Confidence; tested?: boolean }) {
   const id = useId();
   // CSS handles hover and keyboard focus; state handles tap. Escape hides all three.
   const [open, setOpen] = useState(false);
@@ -39,7 +39,7 @@ export default function ConfidenceTag({ level }: { level: Confidence }) {
         {label}
       </button>
       <span role="tooltip" id={id} className="tip">
-        {meaning}
+        {tested ? TESTED_MEANING : meaning}
         {action && <strong>What to do: {action}</strong>}
       </span>
     </span>

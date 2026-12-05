@@ -11,6 +11,8 @@ export type Guide = {
   provider: string;
   generatedAt: string;
   testedStatus: "docs_only" | "partly_tested";
+  /** Hand-written, seed guides only: says exactly what was tried. Not part of the model's schema. */
+  testedNote?: string;
   verdict: { difficulty: "easy" | "medium" | "hard" | "unknown"; reason: string };
   setupTime: Claim;
   approvalWait: Claim;
@@ -107,7 +109,9 @@ function check(value: unknown, schema: Schema, path: string): unknown {
 }
 
 export function parseGuide(value: unknown): Guide {
-  return check(value, guideSchema, "guide") as Guide;
+  const guide = check(value, guideSchema, "guide") as Guide;
+  const note = (value as { testedNote?: unknown }).testedNote;
+  return typeof note === "string" ? { ...guide, testedNote: note } : guide;
 }
 
 /** Only http(s) URLs are ever rendered as links: guides from share links are untrusted. */

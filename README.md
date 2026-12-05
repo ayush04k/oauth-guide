@@ -66,6 +66,6 @@ Seed guides are `content/guides/<slug>.json`, served at `/guides/<slug>`. Invali
 
 ## Verification
 
-Seed guides are `docs_only`: no app was registered and no flow was run. See [VERIFICATION.md](VERIFICATION.md) for what was re-checked, corrected and left open. The citation-filtering rules apply to live-generated guides, not to the seed guides.
+The GitHub seed guide is `partly_tested`: only app registration was tried, by an agent in a browser on 2026-12-05 (the user signed in). Client secret, authorization flow, token exchange, organization restrictions and Marketplace were not tested. The other three seed guides are `docs_only`: setup not attempted. See [VERIFICATION.md](VERIFICATION.md) for what was re-checked, corrected and left open. The citation-filtering rules apply to live-generated guides, not to the seed guides.
 
 Live generation has not yet been run against the real API.

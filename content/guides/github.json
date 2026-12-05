@@ -3,34 +3,31 @@
   "website": "https://github.com",
   "provider": "GitHub",
   "generatedAt": "2026-12-05",
-  "testedStatus": "docs_only",
+  "testedStatus": "partly_tested",
+  "testedNote": "Only app registration was tested, by an agent in a browser (2026-12-05). The OAuth flow was not run.",
   "verdict": {
     "difficulty": "easy",
-    "reason": "You register the app yourself and the creation docs describe no review step. The main hurdle is organization owner approval for organization data."
+    "reason": "You register the app yourself; a test registration was created immediately with no review. The main hurdle in the docs is organization owner approval for organization data, which was not tested."
   },
   "setupTime": {
-    "text": "Unknown. The official pages checked give no setup time.",
-    "confidence": "high",
-    "basis": "official_docs",
+    "text": "Filling in and submitting the registration form took under a couple of minutes (not precisely timed). Time to a working OAuth flow: unknown.",
+    "confidence": "medium",
+    "basis": "tested",
     "sources": [
       {
-        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
-        "date": null
+        "url": "https://github.com/settings/applications/new",
+        "date": "2026-12-05"
       }
     ]
   },
   "approvalWait": {
-    "text": "No review step is described for registering an OAuth app. Wait for an organization owner to approve it: unknown.",
-    "confidence": "medium",
-    "basis": "official_docs",
+    "text": "None for registration: the app was created immediately. Organization owner approval was not tested, and no time for it was found.",
+    "confidence": "high",
+    "basis": "tested",
     "sources": [
       {
-        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
-        "date": null
-      },
-      {
-        "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
-        "date": null
+        "url": "https://github.com/settings/applications/new",
+        "date": "2026-12-05"
       }
     ]
   },
@@ -62,13 +59,13 @@
   },
   "accessWithoutVerification": [
     {
-      "text": "You can register an OAuth app from your developer settings; the page describes no review before use.",
-      "confidence": "medium",
-      "basis": "official_docs",
+      "text": "Selecting Register application created the app immediately (“Application created successfully”), with no review and no terms checkbox shown.",
+      "confidence": "high",
+      "basis": "tested",
       "sources": [
         {
-          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
-          "date": null
+          "url": "https://github.com/settings/applications/new",
+          "date": "2026-12-05"
         }
       ]
     },
@@ -121,8 +118,41 @@
   ],
   "requirements": [
     {
-      "text": "Registration requires an application name, homepage URL and authorization callback URL. Description is optional.",
+      "text": "On the registration form, Application name and Homepage URL are marked required; description is optional.",
       "confidence": "high",
+      "basis": "tested",
+      "sources": [
+        {
+          "url": "https://github.com/settings/applications/new",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "text": "The form has a “Redirect URIs” section that allows up to 10, with an “Add redirect URI” button and an “Allow wildcard matching” checkbox per URI (unchecked).",
+      "confidence": "high",
+      "basis": "tested",
+      "sources": [
+        {
+          "url": "https://github.com/settings/applications/new",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "text": "“Enable Device Flow” is unchecked by default. “Expire user access tokens” is checked by default and is described as providing a refresh_token.",
+      "confidence": "high",
+      "basis": "tested",
+      "sources": [
+        {
+          "url": "https://github.com/settings/applications/new",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "text": "The docs also list a callback URL as required; the form calls these redirect URIs. Whether the form rejects an empty one was not tested.",
+      "confidence": "medium",
       "basis": "official_docs",
       "sources": [
         {
@@ -132,7 +162,7 @@
       ]
     },
     {
-      "text": "A user or organization can own up to 100 OAuth apps; an app can have up to 10 callback URLs.",
+      "text": "A user or organization can own up to 100 OAuth apps.",
       "confidence": "high",
       "basis": "official_docs",
       "sources": [
@@ -203,19 +233,21 @@
     },
     {
       "title": "Register the app",
-      "detail": "Profile picture > Settings > Developer settings > OAuth apps > New OAuth App (or Register a new application). Enter name, homepage URL and callback URL, then Register application.",
+      "detail": "Open github.com/settings/applications/new while signed in (the docs path is Settings > Developer settings > OAuth apps). Enter the application name, homepage URL and a redirect URI, leave wildcard matching off unless you need it, then select Register application. This step was tested.",
       "who": "you",
       "ifBlocked": "At the 100-app limit, use another owner account or remove an unused app.",
       "sources": [
+        "https://github.com/settings/applications/new",
         "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
       ]
     },
     {
       "title": "Get credentials and store them",
-      "detail": "Copy the client ID, create a client secret and keep it server side.",
+      "detail": "Copy the client ID from the app's settings page (seen in the test). Then create a client secret and keep it server side (not tested).",
       "who": "you",
       "ifBlocked": "Never commit the secret; if exposed, replace it.",
       "sources": [
+        "https://github.com/settings/applications/new",
         "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
       ]
     },
@@ -231,7 +263,7 @@
     },
     {
       "title": "Handle expiring tokens",
-      "detail": "Where expiry is enabled, access tokens last 8 hours and refresh tokens expire after 6 months unused. Store the new pair after each refresh.",
+      "detail": "The registration form has token expiry on by default. Per the docs, access tokens last 8 hours and refresh tokens expire after 6 months unused; store the new pair after each refresh. Token behaviour was not tested.",
       "who": "agent",
       "ifBlocked": "If a refresh fails, send the user through authorization again.",
       "sources": [
@@ -253,7 +285,7 @@
     {
       "issue": "redirect_uri_mismatch",
       "fixable": "yes",
-      "fix": "Send a redirect_uri matching a registered callback URL, or omit it to use the default.",
+      "fix": "Send a redirect_uri matching a registered redirect URI, or omit it to use the default.",
       "confidence": "high",
       "sources": [
         "https://docs.github.com/en/apps/oauth-apps/maintaining-oauth-apps/troubleshooting-authorization-request-errors"
@@ -299,16 +331,18 @@
     {
       "issue": "Callback URL wildcard matching may be on for older apps",
       "fixable": "yes",
-      "fix": "The docs say single-callback apps created before August 3, 2026 have wildcard matching enabled; disable it if not needed.",
+      "fix": "The docs say single-callback apps created before August 3, 2026 have wildcard matching enabled; disable it if not needed. On the new-app form it was unchecked.",
       "confidence": "high",
       "sources": [
-        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+        "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+        "https://github.com/settings/applications/new"
       ]
     }
   ],
   "uncertainties": [
-    "Checked against documentation. Setup not attempted.",
-    "No setup time or organization approval time was found.",
+    "Not tested: client secret generation, the authorization flow, token exchange, organization restrictions and Marketplace listing.",
+    "The registration test was a single run on one account; the form may differ for other account types.",
+    "No time to a working OAuth flow and no organization approval time was found.",
     "The GitHub pages used show no last-updated date.",
     "No explicit official statement that registration is free was found.",
     "GitHub Enterprise Server and managed-user accounts can behave differently and are not covered."

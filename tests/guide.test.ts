@@ -97,3 +97,15 @@ test("favicon URL uses only the website host", () => {
 test("untested status lines never claim testing", () => {
   for (const shared of [true, false]) assert.match(statusLine(false, shared), /Setup not attempted\.$/);
 });
+
+test("only the GitHub seed claims testing, and the note never survives a share link", () => {
+  for (const { slug, guide } of loadGuides()) {
+    const tested = JSON.stringify(guide).includes('"basis":"tested"');
+    assert.equal(tested, slug === "github", slug);
+    assert.equal(guide.testedStatus, slug === "github" ? "partly_tested" : "docs_only", slug);
+    if (slug === "github") {
+      assert.match(guide.testedNote!, /Only app registration was tested, by an agent in a browser/);
+      assert.equal(decodeGuide(encodeGuide(guide)).testedNote, undefined);
+    }
+  }
+});

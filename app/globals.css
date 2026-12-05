@@ -99,6 +99,7 @@ button.plain { padding:6px 0; color:var(--blue); background:none; border:0; text
 
 .evidence { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:8px; }
 .basis { font-size:.88rem; color:var(--muted); }
+.basis.tested { padding:2px 9px; font-weight:800; color:var(--on); background:var(--green); border-radius:6px; }
 .conf { position:relative; display:inline-block; }
 .tag { display:inline-flex; gap:5px; align-items:center; min-height:32px; padding:3px 11px; font-size:.85rem; font-weight:600; color:var(--c); background:color-mix(in srgb, var(--c) 10%, var(--card)); border:1.5px solid var(--c); border-radius:99px; }
 .tag.high { --c:var(--green); } .tag.medium { --c:var(--amber); } .tag.low { --c:var(--red); }

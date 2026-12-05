@@ -46,6 +46,7 @@ export function enforceEvidence(
     ...guide,
     ...meta,
     testedStatus: "docs_only",
+    testedNote: undefined,
     setupTime: claim(guide.setupTime),
     approvalWait,
     oauthDocs: {
