@@ -1,7 +1,14 @@
 "use client";
+import { Check, FileText, LoaderCircle, PenLine, Search, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Progress } from "../lib/agent.ts";
 import { encodeGuide } from "../lib/share.ts";
+
+const STAGES = [
+  { label: "Start research", icon: Sparkles },
+  { label: "Search and read sources", icon: Search },
+  { label: "Write the guide", icon: PenLine },
+];
 
 export default function Generator() {
   const [query, setQuery] = useState("");
@@ -69,6 +76,9 @@ export default function Generator() {
     return () => window.removeEventListener("pageshow", restore);
   }, []);
 
+  const activity = log.filter((m) => /^(Searched|Read): /.test(m)).reverse();
+  const stage = log.includes("Writing the guide") ? 2 : log.length > 0 ? 1 : 0;
+
   return (
     <div>
       <form onSubmit={generate}>
@@ -79,8 +89,22 @@ export default function Generator() {
         </div>
       </form>
       {busy && (
-        <p className="muted">
-          {seconds}s elapsed. This can take a few minutes; keep the tab open.{" "}
+        <div className="progress">
+          <div className="progress-head">
+            <h2>Researching {query}</h2>
+            <span className="clock">
+              {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+            </span>
+          </div>
+          <ol className="stages">
+            {STAGES.map(({ label, icon: Icon }, i) => (
+              <li key={label} className={i < stage ? "done" : i === stage ? "now" : "next"} aria-current={i === stage ? "step" : undefined}>
+                {i < stage ? <Check size={18} aria-hidden="true" /> : i === stage ? <LoaderCircle size={18} className="spin" aria-hidden="true" /> : <Icon size={18} aria-hidden="true" />}
+                {label}
+              </li>
+            ))}
+          </ol>
+          <p className="muted">This can take a few minutes. Keep this tab open.</p>
           <button
             type="button"
             className="plain"
@@ -91,13 +115,18 @@ export default function Generator() {
           >
             Cancel
           </button>
-        </p>
+        </div>
       )}
-      <ul className="log" aria-live="polite">
-        {log.map((m, i) => (
-          <li key={i}>{m}</li>
-        ))}
-      </ul>
+      {(busy || error) && activity.length > 0 && (
+        <ul className="log" aria-live="polite">
+          {activity.map((m, i) => (
+            <li key={i}>
+              {m.startsWith("Read: ") ? <FileText size={15} aria-hidden="true" /> : <Search size={15} aria-hidden="true" />}
+              {m}
+            </li>
+          ))}
+        </ul>
+      )}
       {error && (
         <p role="alert" className="error">
           {error}

@@ -377,7 +377,7 @@
     }
   ],
   "uncertainties": [
-    "Nothing here was tried by a human.",
+    "Checked against documentation. Setup not attempted.",
     "LinkedIn Help pages and the API Terms could not be fetched (robots rules); claims from them rely on search excerpts.",
     "Community Management review time has no official figure that we found.",
     "The new-app-only rule for Community Management was not confirmed on an official page.",

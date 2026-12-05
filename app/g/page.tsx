@@ -40,7 +40,7 @@ export default function SharedGuide() {
         </button>{" "}
         <span aria-live="polite">{copied}</span>
       </p>
-      <GuideView guide={state.guide} />
+      <GuideView guide={state.guide} shared />
     </>
   );
 }

@@ -43,7 +43,15 @@ Seed guides are `content/guides/<slug>.json`, served at `/guides/<slug>`. Invali
 - **One schema** (`lib/schema.ts`) drives the model's output format and validates model output, seed files and share links.
 - **Default model** `gpt-6-luna`: the low-cost current model, listed with web search, structured outputs and streaming (OpenAI model page, checked 2026-12-05). Set `OPENAI_MODEL` to a stronger model if guide quality is weak.
 
+## Interface
+
+- Mobile-first layout: summary cards, section navigation, a step timeline and collapsible sources. Icons are from `lucide-react`; the font (Atkinson Hyperlegible Next, chosen for legibility) is self-hosted through `@fontsource`.
+- Confidence tags explain themselves on hover, tap or keyboard focus. Wording lives in `lib/display.ts`.
+- App logos are loaded at view time from Google's favicon service using the guide's website host, with a letter tile as fallback. No logos are stored in the repository.
+
 ## Limitations
+
+- Viewing a guide or the home page sends the app's website host to Google's favicon service. Apps without an icon larger than 16px show the letter tile.
 
 - Confidence checks are structural. A URL appearing in search results does not prove the page supports the claim. Two hosts do not prove two independent reports.
 - URL matching can drop a real citation if the model rewrites the URL (redirects, locale paths).

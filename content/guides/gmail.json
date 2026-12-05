@@ -380,7 +380,7 @@
     }
   ],
   "uncertainties": [
-    "Nothing here was tried by a human.",
+    "Checked against documentation. Setup not attempted.",
     "Gmail security assessment cost and duration were not found in official Gmail pages.",
     "Review times are estimates; real cases may take longer. A Google help page says verification might require several months in some cases.",
     "The web server page was only partly read; its redirect URI validation table was not checked.",

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { consume, type Progress } from "../lib/agent.ts";
+import { faviconUrl, statusLine } from "../lib/display.ts";
 import { urlKey } from "../lib/evidence.ts";
 import { loadGuides } from "../lib/guides.ts";
 import { mockGuide, mockStream } from "../lib/mock.ts";
@@ -85,4 +86,14 @@ test("rate limit window", () => {
 
 test("every seed guide present is valid", () => {
   loadGuides();
+});
+
+test("favicon URL uses only the website host", () => {
+  assert.equal(faviconUrl("https://slack.com/a?token=x"), "https://www.google.com/s2/favicons?domain=slack.com&sz=128");
+  assert.equal(faviconUrl("javascript:alert(1)"), null);
+  assert.equal(faviconUrl(""), null);
+});
+
+test("untested status lines never claim testing", () => {
+  for (const shared of [true, false]) assert.match(statusLine(false, shared), /Setup not attempted\.$/);
 });

@@ -307,7 +307,7 @@
     }
   ],
   "uncertainties": [
-    "Nothing here was tried by a human; this guide is from documentation only.",
+    "Checked against documentation. Setup not attempted.",
     "No setup time or organization approval time was found.",
     "The GitHub pages used show no last-updated date.",
     "No explicit official statement that registration is free was found.",

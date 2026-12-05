@@ -337,7 +337,7 @@
     }
   ],
   "uncertainties": [
-    "Nothing here was tried by a human.",
+    "Checked against documentation. Setup not attempted.",
     "Install minimum wording conflicts: the 2026-09-01 changelog says 10 installs; the guidelines page adds a 20 monthly active user condition.",
     "The older api.slack.com copy of the review page says preliminary feedback takes up to 1 week; the docs.slack.dev figure is used.",
     "Workspace admin approval time is unknown.",
